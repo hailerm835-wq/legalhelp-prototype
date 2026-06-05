@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalHelp - Justice For All</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: black;
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid #FFD700;
+        }
+        
+        .logo {
+            font-size: 50px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #FFD700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #FFD700;
+            color: black;
+            border: none;
+            padding: 14px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #ffed4a;
+        }
+        
+        .nav-btn {
+            background: #1a1a1a;
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            width: auto;
+            padding: 10px 15px;
+            margin: 5px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #FFD700;
+            background: #1a1a1a;
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .result-card, .case-card, .lawyer-card {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border-left: 4px solid #FFD700;
+        }
+        
+        .contact-bar {
+            background: #FFD700;
+            color: black;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .contact-bar a {
+            color: black;
+            text-decoration: none;
+        }
+        
+        .nav-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .disclaimer {
+            background: #1a1a1a;
+            border: 1px solid red;
+            color: #ff8888;
+            padding: 10px;
+            font-size: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .strength-high { color: #2ecc71; }
+        .strength-mid { color: #f39c12; }
+        .strength-low { color: #e74c3c; }
+        
+        footer {
+            text-align: center;
+            color: #555;
+            font-size: 11px;
+            margin-top: 15px;
+        }
+        
+        .currency-group {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .currency-opt {
+            flex: 1;
+            padding: 10px;
+            background: #1a1a1a;
+            border: 1px solid #FFD700;
+            color: #FFD700;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .currency-opt.selected {
+            background: #FFD700;
+            color: black;
+        }
+        
+        .label {
+            color: #FFD700;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <!-- SCREEN 1: LANGUAGE -->
+    <div id="screen-lang">
+        <div class="logo">⚖️</div>
+        <h1>LEGALHELP</h1>
+        <p class="tagline">Justice For All</p>
+        
+        <div style="border:1px dashed #FFD700; padding:15px; text-align:center; margin:15px 0; border-radius:12px;">
+            <div style="color:white;">📱 No smartphone? Dial:</div>
+            <div style="font-size:30px; font-weight:bold; color:#FFD700;">*505#</div>
+        </div>
+        
+        <p style="text-align:center; color:#FFD700; margin:15px 0;">Choose language / Chagua lugha</p>
+        
+        <button onclick="selectLang('en')">🇬🇧 English</button>
+        <button onclick="selectLang('sw')">🇰🇪 Kiswahili</button>
+        <button onclick="selectLang('lug')">🇺🇬 Luganda</button>
+        
+        <div class="contact-bar">
+            📞 Call/WhatsApp: <a href="tel:0738499787">0738499787</a>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: DASHBOARD -->
+    <div id="screen-dash" class="hidden">
+        <div class="logo">⚖️</div>
+        <h1>LEGALHELP</h1>
+        <p class="tagline" id="welcomeMsg">Welcome!</p>
+        
+        <div class="contact-bar">
+            📞 Help: <a href="tel:0738499787">0738499787</a>
+        </div>
+        
+        <div class="nav-container">
+            <button class="nav-btn" onclick="showScreen('newcase')">📝 New Case</button>
+            <button class="nav-btn" onclick="showScreen('mycases')">📁 My Cases</button>
+            <button class="nav-btn" onclick="showScreen('lawyers')">⚖️ Lawyers</button>
+            <button class="nav-btn" onclick="showScreen('ussd')">📞 USSD</button>
+            <button class="nav-btn" onclick="logout()">🚪 Exit</button>
+        </div>
+        
+        <div id="stats"></div>
+    </div>
+
+    <!-- SCREEN 3: NEW CASE -->
+    <div id="screen-newcase" class="hidden">
+        <div class="logo">⚖️</div>
+        <h1 id="newCaseTitle">New Case</h1>
+        
+        <label class="label" id="descLabel">What happened?</label>
+        <textarea id="desc" rows="3" placeholder="Example: Someone hit me... or Customer didn't pay..."></textarea>
+        
+        <label class="label" id="amountLabel">Amount:</label>
+        <div class="currency-group">
+            <div class="currency-opt selected" onclick="setCurrency('KES')">KES</div>
+            <div class="currency-opt" onclick="setCurrency('UGX')">UGX</div>
+            <div class="currency-opt" onclick="setCurrency('RWF')">RWF</div>
+        </div>
+        <input type="number" id="amount" placeholder="Enter amount">
+        
+        <label class="label" id="caseTypeLabel">Case type:</label>
+        <select id="caseType">
+            <option value="auto">🔍 Auto-detect</option>
+            <option value="assault">👊 Assault / Battery / Hit</option>
+            <option value="contract">📄 Breach of Contract</option>
+            <option value="tenancy">🏠 Tenancy / Landlord</option>
+            <option value="damage">💔 Property Damage</option>
+            <option value="fraud">🎭 Deceit / Fraud</option>
+        </select>
+        
+        <label class="label" id="evidenceLabel">Evidence?</label>
+        <select id="evidence">
+            <option value="yes">✅ Yes, I have evidence</option>
+            <option value="partial">⚠️ Some evidence</option>
+            <option value="no">❌ No evidence</option>
+        </select>
+        
+        <button id="analyzeBtn" onclick="analyze()">Analyze My Case</button>
+        <button class="nav-btn" onclick="showScreen('dash')">← Back</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <!-- SCREEN 4: MY CASES -->
+    <div id="screen-mycases" class="hidden">
+        <div class="logo">⚖️</div>
+        <h1 id="myCasesTitle">My Cases</h1>
+        <div id="casesList"></div>
+        <button class="nav-btn" onclick="showScreen('dash')">← Back</button>
+    </div>
+
+    <!-- SCREEN 5: LAWYERS -->
+    <div id="screen-lawyers" class="hidden">
+        <div class="logo">⚖️</div>
+        <h1 id="lawyersTitle">Lawyers</h1>
+        <div class="lawyer-card">
+            <h3 style="color:#FFD700;">Sarah Wanjiku</h3>
+            <p>Criminal/Assault | 12 yrs</p>
+            <button onclick="whatsapp('254745678901')">💬 WhatsApp</button>
+        </div>
+        <div class="lawyer-card">
+            <h3 style="color:#FFD700;">James Otieno</h3>
+            <p>Property/Tenancy | 8 yrs</p>
+            <button onclick="whatsapp('254745678902')">💬 WhatsApp</button>
+        </div>
+        <div class="lawyer-card">
+            <h3 style="color:#FFD700;">Fatima Mohammed</h3>
+            <p>Contracts/Business | 10 yrs</p>
+            <button onclick="whatsapp('254745678903')">💬 WhatsApp</button>
+        </div>
+        <button class="nav-btn" onclick="showScreen('dash')">← Back</button>
+    </div>
+
+    <!-- SCREEN 6: USSD -->
+    <div id="screen-ussd" class="hidden">
+        <div style="background:#1a1a1a; border:2px solid #FFD700; border-radius:12px; padding:20px;">
+            <div style="background:#FFD700; color:black; padding:10px; text-align:center; border-radius:8px; margin:-20px -20px 15px -20px;">
+                📱 USSD *505#
+            </div>
+            <div onclick="ussdSelect(1)" style="padding:10px; border-bottom:1px solid #333; cursor:pointer; color:white;">1. New Case</div>
+            <div onclick="ussdSelect(2)" style="padding:10px; border-bottom:1px solid #333; cursor:pointer; color:white;">2. My Cases</div>
+            <div onclick="ussdSelect(3)" style="padding:10px; border-bottom:1px solid #333; cursor:pointer; color:white;">3. Talk to Lawyer</div>
+            <div onclick="ussdSelect(4)" style="padding:10px; cursor:pointer; color:white;">4. Call 0738499787</div>
+        </div>
+        <button class="nav-btn" onclick="showScreen('dash')" style="margin-top:15px;">← Back</button>
+    </div>
+</div>
+
+<div class="container" style="margin-top:15px;">
+    <div class="disclaimer">
+        ⚠️ Legal information only, not legal advice. We are not responsible for decisions made. Call 0738499787 for help.
+    </div>
+    <footer>© 2026 LegalHelp | *505# | Call: 0738499787</footer>
+</div>
+
+<script>
+    // Data
+    let currentLang = 'en';
+    let selectedCurrency = 'KES';
+    let allCases = [];
+    
+    // Translations for English, Kiswahili, Luganda
+    const texts = {
+        en: { 
+            welcome: "Welcome to LegalHelp",
+            newCase: "New Case",
+            myCases: "My Cases",
+            lawyers: "Lawyers",
+            descLabel: "What happened?",
+            amountLabel: "Amount:",
+            caseTypeLabel: "Case type:",
+            evidenceLabel: "Evidence?",
+            analyzeBtn: "Analyze My Case",
+            noCases: "No cases yet. Start a new case."
+        },
+        sw: { 
+            welcome: "Karibu LegalHelp",
+            newCase: "Kesi Mpya",
+            myCases: "Kesi Zangu",
+            lawyers: "Wakili",
+            descLabel: "Kilichotokea?",
+            amountLabel: "Kiasi:",
+            caseTypeLabel: "Aina ya kesi:",
+            evidenceLabel: "Ushahidi?",
+            analyzeBtn: "Chambua Kesi Yangu",
+            noCases: "Hakuna kesi bado. Anzisha kesi mpya."
+        },
+        lug: { 
+            welcome: "Tukusanyukidde LegalHelp",
+            newCase: "Kkese Empya",
+            myCases: "Kkese Zange",
+            lawyers: "Awakili",
+            descLabel: "Kyakoleka?",
+            amountLabel: "Omuwendo:",
+            caseTypeLabel: "Ludda lw'kkese:",
+            evidenceLabel: "Obukakafu?",
+            analyzeBtn: "Manyisa Kkese Yange",
+            noCases: "Tewali kkese. Tandika kkese empya."
+        }
+    };
+    
+    // Load saved data
+    function loadData() {
+        let saved = localStorage.getItem('legalhelp_lang');
+        if (saved) currentLang = saved;
+        let savedCases = localStorage.getItem('legalhelp_cases');
+        if (savedCases) allCases = JSON.parse(savedCases);
+    }
+    
+    function saveCases() {
+        localStorage.setItem('legalhelp_cases', JSON.stringify(allCases));
+    }
+    
+    // Update UI language
+    function updateUI() {
+        let t = texts[currentLang] || texts.en;
+        document.getElementById('welcomeMsg').innerHTML = t.welcome;
+        document.getElementById('newCaseTitle').innerHTML = t.newCase;
+        document.getElementById('myCasesTitle').innerHTML = t.myCases;
+        document.getElementById('lawyersTitle').innerHTML = t.lawyers;
+        document.getElementById('descLabel').innerHTML = t.descLabel;
+        document.getElementById('amountLabel').innerHTML = t.amountLabel;
+        document.getElementById('caseTypeLabel').innerHTML = t.caseTypeLabel;
+        document.getElementById('evidenceLabel').innerHTML = t.evidenceLabel;
+        document.getElementById('analyzeBtn').innerHTML = t.analyzeBtn;
+    }
+    
+    // Language selection
+    function selectLang(lang) {
+        currentLang = lang;
+        localStorage.setItem('legalhelp_lang', lang);
+        updateUI();
+        showScreen('dash');
+    }
+    
+    function setCurrency(curr) {
+        selectedCurrency = curr;
+        document.querySelectorAll('.currency-opt').forEach(opt => {
+            opt.classList.remove('selected');
+            if (opt.innerText === curr) opt.classList.add('selected');
+        });
+    }
+    
+    // Navigation
+    function showScreen(screen) {
+        document.getElementById('screen-lang').classList.add('hidden');
+        document.getElementById('screen-dash').classList.add('hidden');
+        document.getElementById('screen-newcase').classList.add('hidden');
+        document.getElementById('screen-mycases').classList.add('hidden');
+        document.getElementById('screen-lawyers').classList.add('hidden');
+        document.getElementById('screen-ussd').classList.add('hidden');
+        
+        if (screen === 'lang') document.getElementById('screen-lang').classList.remove('hidden');
+        else if (screen === 'dash') {
+            document.getElementById('screen-dash').classList.remove('hidden');
+            updateStats();
+        }
+        else if (screen === 'newcase') {
+            document.getElementById('screen-newcase').classList.remove('hidden');
+            document.getElementById('result').innerHTML = '';
+            document.getElementById('desc').value = '';
+            document.getElementById('amount').value = '';
+        }
+        else if (screen === 'mycases') {
+            document.getElementById('screen-mycases').classList.remove('hidden');
+            showCases();
+        }
+        else if (screen === 'lawyers') document.getElementById('screen-lawyers').classList.remove('hidden');
+        else if (screen === 'ussd') document.getElementById('screen-ussd').classList.remove('hidden');
+    }
+    
+    function updateStats() {
+        let count = allCases.length;
+        let avg = 0;
+        if (count > 0) {
+            let sum = 0;
+            for (let i = 0; i < allCases.length; i++) sum += allCases[i].strength;
+            avg = Math.round(sum / count);
+        }
+        document.getElementById('stats').innerHTML = `
+            <div style="background:#FFD700; padding:15px; border-radius:12px; text-align:center; margin-bottom:10px;">
+                <div style="font-size:30px; font-weight:bold;">${count}</div>
+                <div>Active Cases</div>
+            </div>
+            <div style="border:1px solid #FFD700; padding:15px; border-radius:12px; text-align:center;">
+                <div style="font-size:30px; font-weight:bold; color:#FFD700;">${avg}%</div>
+                <div style="color:white;">Avg Strength</div>
+            </div>
+        `;
+    }
+    
+    // Analyze case
+    function analyze() {
+        let desc = document.getElementById('desc').value;
+        let amount = parseInt(document.getElementById('amount').value) || 0;
+        let evidence = document.getElementById('evidence').value;
+        let caseTypeSelect = document.getElementById('caseType').value;
+        
+        if (!desc || desc.length < 5) {
+            let t = texts[currentLang] || texts.en;
+            alert(t.descLabel + " (at least 5 characters)");
+            return;
+        }
+        
+        let caseName = "";
+        let strength = 50;
+        let descLow = desc.toLowerCase();
+        
+        // Detect case type
+        if (caseTypeSelect === 'assault' || descLow.includes('hit') || descLow.includes('beat') || descLow.includes('punch') || 
+            descLow.includes('slap') || descLow.includes('kick') || descLow.includes('assault') || descLow.includes('fight')) {
+            caseName = "Assault / Battery (Physical Harm)";
+            strength = 75;
+            if (descLow.includes('hospital')) strength += 10;
+            if (descLow.includes('police')) strength += 10;
+        } else if (caseTypeSelect === 'contract' || descLow.includes('contract') || descLow.includes('agreement')) {
+            caseName = "Breach of Contract";
+        } else if (caseTypeSelect === 'tenancy' || descLow.includes('landlord') || descLow.includes('rent') || descLow.includes('deposit')) {
+            caseName = "Tenancy Dispute";
+        } else if (caseTypeSelect === 'damage' || descLow.includes('damage') || descLow.includes('broken')) {
+            caseName = "Property Damage";
+        } else if (caseTypeSelect === 'fraud' || descLow.includes('lie') || descLow.includes('fake')) {
+            caseName = "Deceit / Fraud";
+        } else {
+            caseName = "Legal Matter";
+        }
+        
+        // Adjust strength based on evidence
+        if (evidence === 'yes') strength += 20;
+        else if (evidence === 'partial') strength += 10;
+        if (amount > 0 && amount < 50000) strength += 10;
+        if (strength > 100) strength = 100;
+        
+        let recommendation = "";
+        if (caseName.includes("Assault")) {
+            recommendation = "⚠️ Physical harm case! Report to police. Seek medical help. Take photos.";
+        } else if (strength >= 70) {
+            recommendation = "✅ Strong case! Send demand letter or consult lawyer.";
+        } else if (strength >= 40) {
+            recommendation = "⚠️ Moderate case. Gather more evidence.";
+        } else {
+            recommendation = "❌ Weak case. Get legal advice immediately.";
+        }
+        
+        let strengthClass = strength >= 70 ? "strength-high" : (strength >= 40 ? "strength-mid" : "strength-low");
+        
+        document.getElementById('result').innerHTML = `
+            <div class="result-card">
+                <p><strong>Case Type:</strong> ${caseName}</p>
+                <p><strong>Strength:</strong> <span class="${strengthClass}">${strength}%</span></p>
+                <div style="background:#333; height:6px; border-radius:3px; margin:10px 0;"><div style="width:${strength}%; background:${strength>=70?'#2ecc71':strength>=40?'#f39c12':'#e74c3c'}; height:6px; border-radius:3px;"></div></div>
+                <p><strong>Recommendation:</strong> ${recommendation}</p>
+                <button onclick="saveCase('${desc.replace(/'/g, "\\'")}', ${amount}, ${strength}, '${caseName}')" style="margin-top:10px;">💾 Save Case</button>
+                <div style="margin-top:10px; padding:10px; background:#000; border-radius:8px; text-align:center;">
+                    📱 Need help? Call <strong style="color:#FFD700;">0738499787</strong>
+                </div>
+            </div>
+        `;
+    }
+    
+    function saveCase(desc, amount, strength, caseName) {
+        let newCase = {
+            id: Date.now(),
+            date: new Date().toLocaleDateString(),
+            description: desc.substring(0, 80),
+            amount: amount,
+            currency: selectedCurrency,
+            strength: strength,
+            caseType: caseName
+        };
+        allCases.unshift(newCase);
+        saveCases();
+        let t = texts[currentLang] || texts.en;
+        alert(t.newCase + " saved!");
+        showScreen('mycases');
+    }
+    
+    function showCases() {
+        let container = document.getElementById('casesList');
+        let t = texts[currentLang] || texts.en;
+        
+        if (allCases.length === 0) {
+            container.innerHTML = `<p style="color:#888; text-align:center;">${t.noCases}</p>`;
+            return;
+        }
+        let html = "";
+        for (let i = 0; i < allCases.length; i++) {
+            let c = allCases[i];
+            let strengthClass = c.strength >= 70 ? "strength-high" : (c.strength >= 40 ? "strength-mid" : "strength-low");
+            html += `
+                <div class="case-card">
+                    <div style="display:flex; justify-content:space-between;">
+                        <strong style="color:#FFD700;">Case #${c.id}</strong>
+                        <span class="${strengthClass}">${c.strength}%</span>
+                    </div>
+                    <p style="font-size:12px; color:#888;">${c.date} | ${c.caseType}</p>
+                    <p style="font-size:13px;">${c.description}...</p>
+                    <p>Amount: ${c.amount || 'Not specified'} ${c.currency || 'KES'}</p>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+    }
+    
+    function whatsapp(number) {
+        window.open(`https://wa.me/${number}?text=Hello%2C%20I%20need%20legal%20help%20from%20LegalHelp.%20My%20number%20is%200738499787`, '_blank');
+    }
+    
+    function ussdSelect(opt) {
+        if (opt === 1) {
+            alert("USSD New Case: Please describe your issue via SMS to 0738499787");
+        } else if (opt === 2) {
+            let t = texts[currentLang] || texts.en;
+            alert("USSD: " + t.myCases + " - You have " + allCases.length + " saved case(s)");
+        } else if (opt === 3) {
+            window.open("https://wa.me/254745678901", '_blank');
+        } else if (opt === 4) {
+            window.location.href = "tel:0738499787";
+        }
+    }
+    
+    function logout() {
+        localStorage.clear();
+        allCases = [];
+        showScreen('lang');
+    }
+    
+    // Initialize
+    loadData();
+    updateUI();
+    if (currentLang !== 'en') {
+        showScreen('dash');
+    } else {
+        showScreen('lang');
+    }
+</script>
+</body>
+</html>
